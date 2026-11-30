@@ -123,7 +123,7 @@ function App() {
           className={`nav-button ${vistaActual === 'principal' ? 'active' : ''}`}
           onClick={() => setVistaActual('principal')}
         >
-          Principal
+          Principa
         </button>
         <button
           className={`nav-button ${vistaActual === 'lista' ? 'active' : ''}`}
