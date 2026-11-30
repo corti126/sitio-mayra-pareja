@@ -1,60 +1,61 @@
 .title-text {
-  font-family: "Permanent Marker", cursive;
-  font-size: clamp(2em, 7vw, 2.5em);
-  color: #e91e63;
-  margin-bottom: 0px;
-  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+  font-family: var(--font-display);
+  font-size: clamp(2.1em, 7vw, 2.7em);
+  font-weight: 700;
+  color: var(--primary-strong);
+  margin-bottom: 0;
   text-align: center;
+  line-height: 1.15;
 }
 
 .time-display {
-  font-family: 'Dancing Script', cursive;
+  font-family: var(--font-display);
   font-size: clamp(1.8em, 6vw, 2em);
-  color: #c2185b;
-  font-weight: bold;
+  color: var(--accent);
+  font-weight: 700;
   margin-bottom: 28px;
   text-align: center;
 }
 
 .more-text {
-  font-family: 'Dancing Script', cursive;
+  font-family: var(--font-display);
   font-size: clamp(1.3em, 4.5vw, 1.5em);
   font-weight: 600;
-  color: #000;
+  color: var(--text);
   margin-top: -10px;
   margin-bottom: 10px;
-  text-shadow: 0.5px 0.5px 1px rgba(0, 0, 0, 0.1);
   text-align: center;
 }
 
 .celebrate-button {
-  background-color: #e91e63;
-  color: white;
+  background-color: var(--accent);
+  color: var(--text-inverse);
   border: none;
-  border-radius: 25px;
+  border-radius: var(--radius-full);
   padding: clamp(10px, 3vw, 12px) clamp(20px, 6vw, 25px);
+  font-family: var(--font-body);
   font-size: clamp(1em, 3.5vw, 1.2em);
-  font-weight: bold;
+  font-weight: 700;
   cursor: pointer;
-  transition: background-color 0.3s ease, transform 0.1s ease;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  transition: background-color var(--dur) var(--ease),
+    transform var(--dur-fast) var(--ease), box-shadow var(--dur) var(--ease);
+  box-shadow: var(--shadow-md);
   margin-top: 20px;
 }
 
 .celebrate-button:hover {
-  background-color: #e04b9b;
+  background-color: var(--accent-hover);
   transform: translateY(-2px);
 }
 
 .celebrate-button:active {
   transform: translateY(0);
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  box-shadow: var(--shadow-sm);
 }
 
 .heart-emitter-container {
   position: fixed;
-  bottom: 0;
-  left: 0;
+  inset: 0;
   width: 100vw;
   height: 100vh;
   pointer-events: none;
@@ -65,12 +66,11 @@
 .heart {
   position: absolute;
   bottom: -20px;
-  color: #ff69b4;
-  font-size: clamp(15px, 5vw, 30px); 
+  color: var(--primary);
+  font-size: clamp(15px, 5vw, 30px);
   animation: floatUpAndFade 2s forwards ease-out;
   opacity: 0;
   transform: translateX(-50%);
-  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
 }
 
 @keyframes floatUpAndFade {
@@ -86,7 +86,4 @@
     transform: translateY(-100vh) translateX(-50%) scale(1.2);
     opacity: 0;
   }
-}
-
-@media (max-width: 768px) {
 }

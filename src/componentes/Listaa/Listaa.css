@@ -2,6 +2,8 @@
   width: 100%;
   max-width: 600px;
   padding: 20px;
+  /* Reserva para el botón flotante de nueva tarea. */
+  padding-bottom: 96px;
   margin-top: 20px;
   box-sizing: border-box;
   display: flex;
@@ -10,10 +12,9 @@
 }
 
 .lista-titulo {
-  font-family: 'Dancing Script', cursive;
+  font-family: var(--font-display);
   font-size: clamp(2em, 8vw, 3em);
-  color: #e91e63;
-  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+  color: var(--primary-strong);
   margin-bottom: 20px;
 }
 
@@ -21,30 +22,31 @@
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 15px;
+  gap: 12px;
 }
 
 .task-item {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background-color: rgba(255, 255, 255, 0.7);
-  border-radius: 15px;
+  background-color: var(--surface);
+  border-radius: var(--radius-md);
   padding: 15px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  transition: transform 0.2s ease;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+  transition: transform var(--dur-fast) var(--ease),
+    box-shadow var(--dur-fast) var(--ease);
 }
 
 .task-item:hover {
-  transform: translateY(-3px);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
 }
 
 .task-content {
   display: flex;
   align-items: center;
-  flex: 1; 
+  flex: 1;
   min-width: 0;
 }
 
@@ -53,17 +55,17 @@
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  border: 2px solid #ff69b4;
+  border: 2px solid var(--primary);
   margin-right: 15px;
   cursor: pointer;
   position: relative;
-  transition: all 0.2s ease;
+  transition: all var(--dur-fast) var(--ease);
   flex-shrink: 0;
 }
 
 .task-checkbox:checked {
-  background-color: #ff69b4;
-  border-color: #ff69b4;
+  background-color: var(--primary);
+  border-color: var(--primary);
 }
 
 .task-checkbox:checked::after {
@@ -73,22 +75,22 @@
   left: 4px;
   width: 8px;
   height: 8px;
-  background-color: white;
+  background-color: var(--surface);
   border-radius: 50%;
 }
 
 .task-text {
-  font-family: 'Josefin Sans', sans-serif;
+  font-family: var(--font-body);
   font-size: clamp(1em, 4vw, 1.1em);
-  color: #444;
+  color: var(--text);
   word-break: break-word;
   overflow-wrap: break-word;
-  transition: text-decoration 0.3s ease, color 0.3s ease;
+  transition: text-decoration var(--dur) var(--ease), color var(--dur) var(--ease);
 }
 
 .task-text.completed {
   text-decoration: line-through;
-  color: #999;
+  color: var(--text-faint);
 }
 
 .task-actions {
@@ -102,57 +104,50 @@
   display: flex;
   align-items: center;
   gap: 5px;
-  font-family: 'Josefin Sans', sans-serif;
-  font-size: 0.8em;
-  color: #666;
+  font-family: var(--font-body);
+  font-size: 0.82em;
+  color: var(--text-muted);
   flex-shrink: 0;
 }
 
 .date-icon {
-  color: #e91e63;
+  color: var(--primary);
 }
 
 .delete-button {
   background: none;
   border: none;
-  color: #e91e63;
-  font-size: 1.2em;
+  color: var(--primary);
+  font-size: 1.1em;
   cursor: pointer;
-  transition: transform 0.2s ease, color 0.2s ease;
+  transition: transform var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease);
   padding: 5px;
   flex-shrink: 0;
+  border-radius: var(--radius-sm);
 }
 
 .delete-button:hover {
-  color: #d81b60;
+  color: var(--accent);
   transform: scale(1.1);
+  background-color: var(--primary-tint);
 }
 
 .empty-list-message {
-  font-family: 'Permanent Marker', cursive;
+  font-family: var(--font-display);
   font-size: clamp(1.2em, 5vw, 1.5em);
-  color: #ff69b4;
+  color: var(--text-muted);
   text-align: center;
   margin-top: 50px;
-  animation: bounce 2s infinite;
-}
-
-@keyframes bounce {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
 }
 
 @media (max-width: 480px) {
   .task-item {
     flex-direction: column;
     align-items: flex-start;
+    gap: 10px;
   }
   .task-actions {
-    margin-top: 10px;
     align-self: flex-end;
   }
 }

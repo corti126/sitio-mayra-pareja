@@ -7,8 +7,11 @@ import { Modal } from './componentes/Modal/Modal';
 import { Ruleta } from './componentes/Ruleta/Ruleta';
 import { Lista } from './componentes/Listaa/Listaa';
 import { Album } from './componentes/Album/Album';
+import { Adviento } from './componentes/Adviento/Adviento';
 import { ModalTarea } from './componentes/ModalTarea/ModalTarea';
+import { TemaToggle } from './componentes/TemaToggle/TemaToggle';
 import { FaPlus } from 'react-icons/fa';
+import { useTheme } from './hooks/useTheme';
 import { db } from './firebase';
 import { collection, onSnapshot, addDoc, updateDoc, deleteDoc, doc, query, orderBy } from 'firebase/firestore';
 
@@ -19,16 +22,29 @@ function App() {
   const [isTareaModalOpen, setIsTareaModalOpen] = useState(false);
   const [tareas, setTareas] = useState([]);
   const [fotos, setFotos] = useState([]);
+  const [cargandoTareas, setCargandoTareas] = useState(true);
+  const [cargandoFotos, setCargandoFotos] = useState(true);
+  const [errorSync, setErrorSync] = useState(false);
+  const { theme, toggleTheme } = useTheme();
 
   useEffect(() => {
     const colRef = collection(db, 'tareas');
-    const unsubscribe = onSnapshot(colRef, (snapshot) => {
-      const loadedTareas = [];
-      snapshot.docs.forEach(doc => {
-        loadedTareas.push({ id: doc.id, ...doc.data() });
-      });
-      setTareas(loadedTareas);
-    });
+    const unsubscribe = onSnapshot(
+      colRef,
+      (snapshot) => {
+        const loadedTareas = [];
+        snapshot.docs.forEach(doc => {
+          loadedTareas.push({ id: doc.id, ...doc.data() });
+        });
+        setTareas(loadedTareas);
+        setCargandoTareas(false);
+      },
+      (error) => {
+        console.error('Error al escuchar las tareas: ', error);
+        setErrorSync(true);
+        setCargandoTareas(false);
+      }
+    );
     return () => unsubscribe();
   }, []);
 
@@ -36,13 +52,22 @@ function App() {
     const colRef = collection(db, 'fotos');
     const q = query(colRef, orderBy('fechaOrden', 'asc'));
 
-    const unsubscribe = onSnapshot(q, (snapshot) => {
-      const loadedFotos = [];
-      snapshot.docs.forEach(doc => {
-        loadedFotos.push({ id: doc.id, ...doc.data() });
-      });
-      setFotos(loadedFotos);
-    });
+    const unsubscribe = onSnapshot(
+      q,
+      (snapshot) => {
+        const loadedFotos = [];
+        snapshot.docs.forEach(doc => {
+          loadedFotos.push({ id: doc.id, ...doc.data() });
+        });
+        setFotos(loadedFotos);
+        setCargandoFotos(false);
+      },
+      (error) => {
+        console.error('Error al escuchar las fotos: ', error);
+        setErrorSync(true);
+        setCargandoFotos(false);
+      }
+    );
     return () => unsubscribe();
   }, []);
 
@@ -118,26 +143,46 @@ function App() {
 
   return (
     <div className="App">
-      <div className="nav-bar">
-        <button
-          className={`nav-button ${vistaActual === 'principal' ? 'active' : ''}`}
-          onClick={() => setVistaActual('principal')}
-        >
-          Principal
-        </button>
-        <button
-          className={`nav-button ${vistaActual === 'lista' ? 'active' : ''}`}
-          onClick={() => setVistaActual('lista')}
-        >
-          Lista a futuro
-        </button>
-        <button
-          className={`nav-button ${vistaActual === 'album' ? 'active' : ''}`}
-          onClick={() => setVistaActual('album')}
-        >
-          Álbum
-        </button>
-      </div>
+      <nav className="nav-bar" aria-label="Secciones">
+        <div className="nav-buttons">
+          <button
+            className={`nav-button ${vistaActual === 'principal' ? 'active' : ''}`}
+            onClick={() => setVistaActual('principal')}
+            aria-current={vistaActual === 'principal' ? 'page' : undefined}
+          >
+            Principal
+          </button>
+          <button
+            className={`nav-button ${vistaActual === 'lista' ? 'active' : ''}`}
+            onClick={() => setVistaActual('lista')}
+            aria-current={vistaActual === 'lista' ? 'page' : undefined}
+          >
+            Lista a futuro
+          </button>
+          <button
+            className={`nav-button ${vistaActual === 'album' ? 'active' : ''}`}
+            onClick={() => setVistaActual('album')}
+            aria-current={vistaActual === 'album' ? 'page' : undefined}
+          >
+            Álbum
+          </button>
+          <button
+            className={`nav-button ${vistaActual === 'adviento' ? 'active' : ''}`}
+            onClick={() => setVistaActual('adviento')}
+            aria-current={vistaActual === 'adviento' ? 'page' : undefined}
+          >
+            Adviento
+          </button>
+        </div>
+        <TemaToggle theme={theme} onToggle={toggleTheme} />
+      </nav>
+
+      {errorSync && (
+        <div className="sync-error" role="status">
+          No pudimos conectar con la base de datos. Los cambios no se van a guardar
+          hasta que se restablezca la conexión.
+        </div>
+      )}
 
       {vistaActual === 'principal' ? (
         <div className="main-content-area">
@@ -154,22 +199,26 @@ function App() {
             tareas={tareas}
             toggleCompletada={toggleCompletada}
             eliminarTarea={eliminarTarea}
+            cargando={cargandoTareas}
           />
-          <button className="add-task-button" onClick={openTareaModal}>
-            <FaPlus className="add-task-icon" />
+          <button className="add-task-button" onClick={openTareaModal} aria-label="Agregar tarea">
+            <FaPlus className="add-task-icon" aria-hidden="true" />
           </button>
         </>
-      ) : (
+      ) : vistaActual === 'album' ? (
         <Album
           fotos={fotos}
           agregarFoto={handleAgregarFoto}
           eliminarFoto={handleEliminarFoto}
+          cargando={cargandoFotos}
         />
+      ) : (
+        <Adviento />
       )}
 
       <HeartEmitter triggerCount={celebrateKey} />
 
-      <Modal isOpen={isLetterModalOpen} onClose={closeLetterModal}>
+      <Modal isOpen={isLetterModalOpen} onClose={closeLetterModal} ariaLabel="Carta">
         {letterContent}
       </Modal>
 

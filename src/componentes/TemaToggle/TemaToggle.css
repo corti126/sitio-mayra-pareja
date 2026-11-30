@@ -1,0 +1,61 @@
+.tema-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--surface);
+  color: var(--primary-strong);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-full);
+  padding: 7px 14px;
+  font-family: var(--font-body);
+  font-size: 0.9em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--dur) var(--ease),
+    color var(--dur) var(--ease), border-color var(--dur) var(--ease),
+    transform var(--dur-fast) var(--ease);
+}
+
+.tema-toggle:hover {
+  background-color: var(--primary-tint);
+  border-color: var(--primary);
+}
+
+.tema-toggle:active {
+  transform: scale(0.97);
+}
+
+.tema-toggle-icono {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1em;
+  line-height: 1;
+}
+
+.tema-toggle-texto {
+  line-height: 1;
+}
+
+/* En pantallas angostas el toggle queda sólo como icono (sigue teniendo
+   aria-label y title). Así ocupa ~34px en vez de ~99px y las pestañas de la
+   barra pueden centrarse en una sola fila. El corte acompaña al de
+   `--nav-reserva` en App.css. */
+@media (max-width: 760px) {
+  .tema-toggle {
+    padding: 8px;
+    border-radius: 50%;
+  }
+
+  .tema-toggle-texto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+}

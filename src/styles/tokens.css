@@ -1,0 +1,148 @@
+/* =========================================================
+   Design tokens — Mayra & Corti
+   Paleta: rosa pastel, empolvado y viejo, bordó, blanco cálido,
+   crema y grises suaves. Un solo lugar para cambiar el look.
+   ========================================================= */
+
+:root {
+  color-scheme: light;
+
+  /* --- Superficies --- */
+  --bg: #fdf8f6;
+  --bg-soft: #f9efec;
+  --bg-glow: rgba(183, 110, 121, 0.13);
+  --surface: #ffffff;
+  --surface-2: #fbf4f2;
+  --surface-3: #f6e9e7;
+
+  /* --- Texto --- */
+  --text: #3b3033;
+  --text-muted: #6f5f64;
+  --text-faint: #9a878c;
+  --text-inverse: #fdf8f6;
+
+  /* --- Marca --- */
+  --primary: #b76e79;
+  --primary-strong: #9d4f5c;
+  --primary-soft: #f4e1e4;
+  --primary-tint: #fbeff1;
+  --accent: #7a2e3f;
+  --accent-hover: #652533;
+  --accent-soft: #f0d3d8;
+
+  /* --- Acentos decorativos: los casilleros del Adviento ---
+     --acc-N-fill  → papel de regalo (fondo con dibujo)
+     --acc-N-line  → listones, lazos y número fantasma       */
+  --acc-1-fill: rgba(183, 110, 121, 0.15);
+  --acc-1-line: rgba(183, 110, 121, 0.45);
+  --acc-2-fill: rgba(122, 46, 63, 0.12);
+  --acc-2-line: rgba(122, 46, 63, 0.4);
+  --acc-3-fill: rgba(196, 142, 110, 0.18);
+  --acc-3-line: rgba(176, 120, 88, 0.45);
+  --acc-4-fill: rgba(143, 127, 163, 0.14);
+  --acc-4-line: rgba(143, 127, 163, 0.42);
+  --acc-5-fill: rgba(169, 146, 79, 0.15);
+  --acc-5-line: rgba(150, 126, 60, 0.45);
+  --acc-6-fill: rgba(111, 155, 147, 0.15);
+  --acc-6-line: rgba(94, 140, 132, 0.45);
+
+  /* --- Bordes y sombras --- */
+  --border: #ecdde0;
+  --border-strong: #ddc5ca;
+  --shadow-sm: 0 1px 2px rgba(74, 38, 46, 0.07);
+  --shadow-md: 0 6px 18px rgba(74, 38, 46, 0.09);
+  --shadow-lg: 0 18px 40px rgba(74, 38, 46, 0.14);
+  --overlay: rgba(38, 24, 28, 0.55);
+
+  /* --- Barra de navegación --- */
+  --nav-bg: rgba(253, 248, 246, 0.86);
+
+  /* --- Estados --- */
+  --danger: #a52a1f;
+  --danger-soft: #fbeae7;
+  --success: #2f7d52;
+  --success-soft: #e7f3ec;
+  --focus-ring: 0 0 0 3px rgba(183, 110, 121, 0.4);
+
+  /* --- Tipografía --- */
+  --font-display: 'Dancing Script', cursive;
+  --font-body: 'Josefin Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-marker: 'Permanent Marker', cursive;
+
+  /* --- Radios --- */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-full: 999px;
+
+  /* --- Transiciones --- */
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-fast: 150ms;
+  --dur: 250ms;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #161113;
+  --bg-soft: #1c1518;
+  --bg-glow: rgba(224, 168, 176, 0.1);
+  --surface: #20191b;
+  --surface-2: #271f22;
+  --surface-3: #2f2528;
+
+  --text: #f2e9eb;
+  --text-muted: #c0adb2;
+  --text-faint: #93807f;
+  --text-inverse: #161113;
+
+  --primary: #e0a8b0;
+  --primary-strong: #f0c3c9;
+  --primary-soft: #3a272c;
+  --primary-tint: #2a1f22;
+  --accent: #b7546a;
+  --accent-hover: #c9657a;
+  --accent-soft: #40272e;
+
+  --border: #362b2f;
+  --border-strong: #4b3b41;
+
+  --acc-1-fill: rgba(224, 168, 176, 0.14);
+  --acc-1-line: rgba(224, 168, 176, 0.42);
+  --acc-2-fill: rgba(183, 84, 106, 0.16);
+  --acc-2-line: rgba(183, 84, 106, 0.45);
+  --acc-3-fill: rgba(216, 164, 132, 0.13);
+  --acc-3-line: rgba(216, 164, 132, 0.4);
+  --acc-4-fill: rgba(176, 158, 196, 0.14);
+  --acc-4-line: rgba(176, 158, 196, 0.42);
+  --acc-5-fill: rgba(200, 178, 110, 0.13);
+  --acc-5-line: rgba(200, 178, 110, 0.4);
+  --acc-6-fill: rgba(140, 190, 182, 0.13);
+  --acc-6-line: rgba(140, 190, 182, 0.4);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.55);
+  --overlay: rgba(8, 5, 6, 0.72);
+
+  --nav-bg: rgba(22, 17, 19, 0.86);
+
+  /* Rojo realmente rojo (no rosa) sobre fondo oscuro, legible y con
+     el mismo tono cálido que el `--danger` del tema claro. */
+  --danger: #f87c74;
+  --danger-soft: rgba(248, 124, 116, 0.16);
+  --success: #6fcf97;
+  --success-soft: rgba(111, 207, 151, 0.16);
+  --focus-ring: 0 0 0 3px rgba(224, 168, 176, 0.42);
+}
+
+/* Respeta la preferencia del sistema de reducir movimiento. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
