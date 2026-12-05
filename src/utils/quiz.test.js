@@ -90,8 +90,8 @@ describe('corregirQuiz', () => {
 });
 
 describe('datos del quiz', () => {
-  test('está en el día 5 y tiene 5 preguntas', () => {
-    expect(regaloQuiz.dia).toBe(5);
+  test('está en el día 6 y tiene 5 preguntas', () => {
+    expect(regaloQuiz.dia).toBe(6);
     expect(preguntas).toHaveLength(5);
     preguntas.forEach((pregunta) => {
       expect(pregunta.aceptadas.length).toBeGreaterThan(0);

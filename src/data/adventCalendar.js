@@ -11,7 +11,7 @@
  *
  * Opcionales:
  *   imagen      ruta local: '/images/advent/dia-03.jpg'   → public/images/advent/
- *   audio       ruta local: '/audio/advent/dia-06.mp3'    → public/audio/advent/
+ *   audio       ruta local: '/audio/advent/dia-05.mp3'    → public/audio/advent/
  *   video       ruta local: '/videos/advent/dia-14.mp4'   → public/videos/advent/
  *   enlace      URL externa (Spotify, YouTube, Maps, etc.)
  *   botonEnlace texto del botón del enlace (por defecto "Abrir enlace")
@@ -30,7 +30,7 @@
  *   video      → 14
  *   enlaces    → 13 (mapa) y 15 (playlist)
  *   vales      → 16, 21, 27 (ya funcionan, solo queda el texto)
- *   Listos:    3 (foto), 4 (canción de Spotify), 6 (audio)
+ *   Listos:    3 (foto), 4 (canción de Spotify), 5 (audio)
  */
 
 export const adventCalendar = [
@@ -75,6 +75,16 @@ export const adventCalendar = [
   },
   {
     dia: 5,
+    titulo: 'Un audio mío',
+    descripcion: 'Para escuchar con auriculares.',
+    tipo: 'audio',
+    contenido:
+      'Grabé esto para los días en los que necesitás escucharme. Ponete auriculares y escuchalo a solas.',
+    audio: '/audio/advent/dia-05.mp3',
+    tamano: 'mediano',
+  },
+  {
+    dia: 6,
     titulo: '¿Cuánto me conocés?',
     descripcion: 'Cinco preguntas, un solo intento.',
     tipo: 'quiz',
@@ -119,17 +129,7 @@ export const adventCalendar = [
         ],
       },
     ],
-    tamano: 'pequeno',
-  },
-  {
-    dia: 6,
-    titulo: 'Un audio mío',
-    descripcion: 'Para escuchar con auriculares.',
-    tipo: 'audio',
-    contenido:
-      'Grabé esto para los días en los que necesitás escucharme. Ponete auriculares y escuchalo a solas.',
-    audio: '/audio/advent/dia-06.mp3',
-    tamano: 'mediano',
+    tamano: 'especial',
   },
   {
     dia: 7,
