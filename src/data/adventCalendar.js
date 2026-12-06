@@ -133,12 +133,16 @@ export const adventCalendar = [
   },
   {
     dia: 7,
-    titulo: 'Nuestro top 5',
-    descripcion: 'Cosas que solo nosotros entendemos.',
-    tipo: 'texto',
+    titulo: 'Un vale por tocarte el pelo',
+    descripcion: 'El más pedido.',
+    tipo: 'vale',
     contenido:
-      'Top 5 de nosotros:\n\n1. Nuestro sillón y las series a la noche.\n2. Los viajes cortos sin plan.\n3. Las discusiones tontas que duran diez minutos.\n4. Tus audios de treinta minutos.\n5. Los domingos sin apuro.\n\nSi tenés otro, sumalo abajo.',
-    tamano: 'pequeno',
+      'Este vale canjea veinte minutos de peinado, sin mirar la hora y sin que me distraiga con el celular.',
+    vale: {
+      titulo: 'Veinte minutos de peinado',
+      detalle: 'Válido cuando lo necesites. No vence.',
+    },
+    tamano: 'mediano',
   },
   {
     dia: 8,
@@ -270,16 +274,12 @@ export const adventCalendar = [
   },
   {
     dia: 21,
-    titulo: 'Un vale por mimos',
-    descripcion: 'El más pedido de la casa.',
-    tipo: 'vale',
+    titulo: 'Nuestro top 5',
+    descripcion: 'Cosas que solo nosotros entendemos.',
+    tipo: 'texto',
     contenido:
-      'Este vale canjea veinte minutos de mimos, sin mirar el reloj y sin que me distraiga con el celular.',
-    vale: {
-      titulo: 'Veinte minutos de mimos',
-      detalle: 'Válido cuando lo necesites. No vence.',
-    },
-    tamano: 'grande',
+      'Top 5 de nosotros:\n\n1. Nuestro sillón y las series a la noche.\n2. Los viajes cortos sin plan.\n3. Las discusiones tontas que duran diez minutos.\n4. Tus audios de treinta minutos.\n5. Los domingos sin apuro.\n\nSi tenés otro, sumalo abajo.',
+    tamano: 'pequeno',
   },
   {
     dia: 22,
