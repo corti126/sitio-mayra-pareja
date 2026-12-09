@@ -153,7 +153,7 @@ export const adventCalendar = [
     descripcion: 'Canjeable cuando quieras.',
     tipo: 'vale',
     contenido:
-      'Este vale se canjea por una cena que cocinamos juntos, sin apuro y sin mirar el celular. Vos elegís el menú, yo pongo la música y arreglo la mesa.\n\nLo canjeás cuando quieras: no vence.',
+      'Este vale se canjea por una cena que cocinamos juntos, algo riquito riquito. Vos elegís el menú, yo la música y arreglo la mesa.\n\nLo canjeás cuando quieras: no vence.',
     vale: {
       titulo: 'Una cena cocinada juntos',
       detalle: 'Válido cuando lo necesites. No vence.',
@@ -166,7 +166,7 @@ export const adventCalendar = [
     descripcion: 'Así me imagino nuestro futuro.',
     tipo: 'imagen',
     contenido:
-      'Así me imagino nuestro futuro: una casa con luz de tarde, un perro o algo verde que no se nos muera, discusiones por quién lava los platos, y la certeza de que al final del día estamos los dos.\n\nNo sé qué nos depare 2027, pero sí sé con quién quiero vivirlo.',
+      'Así me imagino nuestro futuro:',
     // Podés agregar o quitar fotos: cada una es una ruta en public/images/advent/
     imagenes: [
       '/images/advent/futuro-1.jpeg',
