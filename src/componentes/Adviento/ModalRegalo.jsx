@@ -50,6 +50,20 @@ export const ModalRegalo = ({
           <img className="regalo-imagen" src={regalo.imagen} alt={regalo.titulo} />
         )}
 
+        {Array.isArray(regalo.imagenes) && regalo.imagenes.length > 0 && (
+          <div className="regalo-galeria">
+            {regalo.imagenes.map((ruta, indice) => (
+              <img
+                key={ruta}
+                className="regalo-galeria-foto"
+                src={ruta}
+                alt={`${regalo.titulo} — foto ${indice + 1}`}
+                loading="lazy"
+              />
+            ))}
+          </div>
+        )}
+
         {regalo.audio && (
           <audio className="regalo-audio" controls preload="none" src={regalo.audio}>
             Tu navegador no puede reproducir este audio.

@@ -25,12 +25,15 @@
  * ATENCIÓN: el contenido se muestra solo si el campo tiene valor. Dejar en null
  * el que no vayas a usar (no genera errores ni imágenes rotas).
  *
+ * Un regalo puede tener UNA foto (campo `imagen`) o VARIAS (campo `imagenes`,
+ * un array de rutas): '/images/advent/futuro-1.jpeg'.
+ *
  * Día 9 — falta subir el archivo:
- *   fotos      → 9 (y 10, 23 todavía sin foto)
+ *   fotos      → 10 y 23 todavía sin foto
  *   video      → 14
  *   enlaces    → 13 (mapa) y 15 (playlist)
  *   vales      → 16, 21, 27 (ya funcionan, solo queda el texto)
- *   Listos:    3 (foto), 4 (canción de Spotify), 5 (audio)
+ *   Listos:    3 (foto), 4 (canción de Spotify), 5 (audio), 9 (4 fotos)
  */
 
 export const adventCalendar = [
@@ -146,22 +149,32 @@ export const adventCalendar = [
   },
   {
     dia: 8,
-    titulo: 'Abrí cuando me extrañes',
-    descripcion: 'Este regalo no vence.',
-    tipo: 'texto',
+    titulo: 'Cocinar una cena juntos',
+    descripcion: 'Canjeable cuando quieras.',
+    tipo: 'vale',
     contenido:
-      'Si estás leyendo esto es porque me extrañaste un poco.\n\nYo también te extraño, incluso cuando estás al lado mío. Acá va algo para cuando sientas que falta algo: falta yo.\n\nLlamame, escribime o vení. Yo siempre estoy.',
+      'Este vale se canjea por una cena que cocinamos juntos, sin apuro y sin mirar el celular. Vos elegís el menú, yo pongo la música y arreglo la mesa.\n\nLo canjeás cuando quieras: no vence.',
+    vale: {
+      titulo: 'Una cena cocinada juntos',
+      detalle: 'Válido cuando lo necesites. No vence.',
+    },
     tamano: 'grande',
   },
   {
     dia: 9,
-    titulo: 'Un meme nuestro',
-    descripcion: 'Para reírnos un rato.',
+    titulo: 'Nuestro futuro',
+    descripcion: 'Así me imagino nuestro futuro.',
     tipo: 'imagen',
     contenido:
-      'Nos reímos tanto con esto que lo guardé. Acá lo tenés.',
-    imagen: null, // subí el archivo a public/images/advent/ y poné la ruta, ej: '/images/advent/dia-09.jpg'
-    tamano: 'pequeno',
+      'Así me imagino nuestro futuro: una casa con luz de tarde, un perro o algo verde que no se nos muera, discusiones por quién lava los platos, y la certeza de que al final del día estamos los dos.\n\nNo sé qué nos depare 2027, pero sí sé con quién quiero vivirlo.',
+    // Podés agregar o quitar fotos: cada una es una ruta en public/images/advent/
+    imagenes: [
+      '/images/advent/futuro-1.jpeg',
+      '/images/advent/futuro-2.jpeg',
+      '/images/advent/futuro-3.jpeg',
+      '/images/advent/futuro-4.jpeg',
+    ],
+    tamano: 'grande',
   },
   {
     dia: 10,
@@ -265,11 +278,12 @@ export const adventCalendar = [
   },
   {
     dia: 20,
-    titulo: 'Nuestro futuro',
-    descripcion: 'Lo que me imagino con vos.',
-    tipo: 'texto',
+    titulo: 'Un meme nuestro',
+    descripcion: 'Para reírnos un rato.',
+    tipo: 'imagen',
     contenido:
-      'Me imagino una casa con luz de tarde, un perro o algo verde que no se nos muera, discusiones por quién lava los platos, y la certeza de que al final del día estamos los dos.\n\nNo sé qué nos depare 2027, pero sí sé con quién quiero vivirlo.',
+      'Nos reímos tanto con esto que lo guardé. Acá lo tenés.',
+    imagen: null, // subí el archivo a public/images/advent/ y poné la ruta, ej: '/images/advent/dia-20.jpg'
     tamano: 'pequeno',
   },
   {
