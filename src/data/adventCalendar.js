@@ -178,13 +178,14 @@ export const adventCalendar = [
   },
   {
     dia: 10,
-    titulo: 'Una foto que amo',
-    descripcion: 'De mis favoritas, en serio.',
-    tipo: 'imagen',
+    titulo: 'Otra canción para vos',
+    descripcion: 'La escuché y pensé en vos.',
+    tipo: 'enlace',
     contenido:
-      'No sé por qué esta me gusta tanto. Tal vez por la cara que pusiste, tal vez por el momento. La miro y me hace bien.',
-    imagen: null, // ej: '/images/advent/dia-10.jpg'
-    tamano: 'mediano',
+      'A pedido del publico: sos muy hermosa puluch, encandilas mis ojos cuando te veo.',
+    enlace: "https://open.spotify.com/intl-es/album/0x6IpBHOE72xntkNRGy2cU?si=TQP-X15tQOeA4r5vXDvoFg",
+    botonEnlace: 'Escuchar la canción',
+    tamano: 'pequeno',
   },
   {
     dia: 11,
